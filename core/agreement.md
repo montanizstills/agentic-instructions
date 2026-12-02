@@ -16,6 +16,7 @@ If an instruction, scope or approval is unclear, ask the human. Don't fill the g
 * Answer in the same thread.
 * An approval given in chat that must outlast the session is restated by the lead as a Jira comment on the issue, quoting the human's words.
 * Post a decision to its issue in the same turn it is made. Don't save it for a handoff.
+* **Keep a decision record on the issue.** Record every choice taken, why, and the work still to come. Comments are fine for the discussion, but always update the issue description to the agreed conclusion, and strike through (~~like this~~) the thinking it replaces rather than deleting it.
 * Jira issues may link to this repo.
 * **PR comments count too.** Before acting on a PR, and before summarizing work to the human, read every comment, review comment and review on its open PRs and on PRs closed or merged since you last checked. An untagged comment (C3) is from the human and is an instruction, the same as a Jira comment. Answer it on the PR.
 
