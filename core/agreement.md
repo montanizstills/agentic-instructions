@@ -1,6 +1,6 @@
 # Agentic working agreement (core)
 
-How the human and Claude agent sessions work together, in every project that reads this file. This repo holds rules and conventions only, never project names or settings. A project repo holds at most one pointer file, and each project's own settings live in its settings page (C23). The settings page may add or tighten rules. To loosen a rule, it names the rule ID and gives the human's reason.
+How the human and Claude agent sessions work together, in every project that reads this file. This repo holds rules and conventions only, never project names or settings. A project repo holds at most two agent files: a pointer file and the project's own settings page (C23). The settings page may add or tighten rules. To loosen a rule, it names the rule ID and gives the human's reason.
 
 Where these rules say Jira, read the project's tracker (C23).
 
@@ -175,12 +175,12 @@ Use the cheapest model that does the job well (C15).
 
 Sessions work out a project's settings in this order, and store each fact in only one place.
 
-* **Pointer file.** A project repo holds at most one agent file, `CLAUDE.md`, copied from `templates/CLAUDE.md`. It only says to read this agreement at a pinned tag, then the settings page. Nothing else agent-related goes in the repo.
+* **Pointer file.** `CLAUDE.md` in the project repo, copied from `templates/CLAUDE.md`. It only says to read this agreement at a pinned tag, then the settings page. Apart from these two files, nothing agent-related goes in the repo.
 * **Discovered, not stored.** Anything a session can look up, it looks up at session start:
   * **Tracker:** the repo's GitHub issues.
   * **Board:** the GitHub Project linked to the repo. Field and option ids come from `gh project field-list`, never from a file.
   * **Branches:** `<area>/<feature>` cut from `dev`, PR into `dev`, then `dev` into `prod` by the human. The repo's default branch is read from GitHub.
   * **Roles:** `lead` and workers named for their job: `researcher`, `prototyper`, `planner`, `builder`, `reviewer`, `verifier`, `qa`, `steward`.
-* **Settings page.** The README of that GitHub Project (the board's own README, not the repo's `README.md`). It holds only what can't be discovered: rules tighter than core, waivers with the human's reason, project rules (for example "release 1 before cloud" or "tenant data never goes in git"), any role or repo owner that isn't the default, a tracker other than GitHub issues, and the C12 session snapshot. It follows C10: no secrets, personal or customer data, even when the board is private.
+* **Settings page.** `docs/settings-page.md` in the project repo; the copy on `dev` is the current one. It is a file, not the board's README, because cloud sessions can't read a private board. A project whose `CLAUDE.md` still points to its board README keeps using that until it moves. The page holds only what can't be discovered: rules tighter than core, waivers with the human's reason, project rules (for example "release 1 before cloud" or "tenant data never goes in git"), any role or repo owner that isn't the default, a tracker other than GitHub issues, and the C12 session snapshot. It follows C10: no secrets, personal or customer data, even when the repo is private.
 * **Human's preferences.** Personal preferences stay in Claude Code's memory, not here or on the settings page.
 * **Missing or unreadable.** If a session can't read the agreement or the settings page, it stops and tells the human.

@@ -3,7 +3,7 @@
 A working agreement for projects where a human works with Claude agent sessions. Add it to any project; it holds nothing project-specific.
 
 * `core/agreement.md`: rules for every project, with stable IDs (C1, C2, ...).
-* `templates/CLAUDE.md`: the one pointer file a project repo holds (C23).
+* `templates/CLAUDE.md`: the pointer file a project repo holds (C23).
 * `templates/session-context.md`: the context file a session keeps so a new session can pick up (C12).
 * `CHANGELOG.md`: one entry per tag.
 
@@ -11,8 +11,8 @@ No secrets, tokens, project names or project settings belong in this repo. Proje
 
 ## Using it in a project
 
-1. Copy `templates/CLAUDE.md` to the project repo's root as `CLAUDE.md`, and fill in the tag and owner. Pointing at a new version is a C5 approval item.
-2. Link a GitHub Project to the repo. Put anything that can't be discovered (C23) in the Project's README.
+1. Copy `templates/CLAUDE.md` to the project repo's root as `CLAUDE.md`, and fill in the tag. Pointing at a new version is a C5 approval item.
+2. Link a GitHub Project to the repo. Put anything that can't be discovered (C23) in `docs/settings-page.md` in the project repo.
 
 ## Changing it
 
@@ -35,4 +35,3 @@ Versions follow semver:
 ## Before tagging v1.0.0
 
 * [ ] Sessions, cloud ones included, can fetch the agreement from the pointer's raw URL at session start.
-* [ ] Sessions can read a GitHub Project's README with `gh` (needs the `project` scope).
